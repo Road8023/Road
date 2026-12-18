@@ -7,13 +7,13 @@
 ## 一键安装
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rainbowgag/hysteria2/main/hysteria2-porthop-setup.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/Road8023/Road/refs/heads/OVO/V/hysteria2/hysteria2-porthop-setup.sh | sudo bash
 ```
 
 如果已经是 root 用户，也可以直接执行：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rainbowgag/hysteria2/main/hysteria2-porthop-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Road8023/Road/refs/heads/OVO/V/hysteria2/hysteria2-porthop-setup.sh | bash
 ```
 
 ## 可选环境变量
