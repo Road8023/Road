@@ -1,33 +1,44 @@
-host-suffix, ads-twitter.com, Twitter
-host-suffix, cms-twdigitalassets.com, Twitter
-host-suffix, periscope.tv, Twitter
-host-suffix, pscp.tv, Twitter
-host-suffix, t.co, Twitter
-host-suffix, tellapart.com, Twitter
-host-suffix, tweetdeck.com, Twitter
-host-suffix, twimg.co, Twitter
-host-suffix, twimg.com, Twitter
-host-suffix, twimg.org, Twitter
-host-suffix, twitpic.com, Twitter
-host-suffix, twitter.biz, Twitter
-host-suffix, twitter.com, Twitter
-host-suffix, twitter.jp, Twitter
-host-suffix, twittercommunity.com, Twitter
-host-suffix, twitterflightschool.com, Twitter
-host-suffix, twitterinc.com, Twitter
-host-suffix, twitteroauth.com, Twitter
-host-suffix, twitterstat.us, Twitter
-host-suffix, twtrdns.net, Twitter
-host-suffix, twttr.com, Twitter
-host-suffix, twttr.net, Twitter
-host-suffix, twvid.com, Twitter
-host-suffix, vine.co, Twitter
-host-suffix, x.com, Twitter
-host-keyword, twitter, Twitter
-ip-cidr, 192.133.76.0/22, Twitter
-ip-cidr, 199.16.156.0/22, Twitter
-ip-cidr, 199.59.148.0/22, Twitter
-ip-cidr, 199.96.56.0/21, Twitter
-ip-cidr, 202.160.128.0/22, Twitter
-ip-cidr, 209.237.192.0/19, Twitter
-ip-cidr, 69.195.160.0/19, Twitter
+# NAME: Twitter
+# AUTHOR: MagicRule
+# REPO: https://magicrule.pages.dev
+# UPDATED: 2026-11-28 18:21:21
+# HOST-SUFFIX: 27
+# HOST-KEYWORD: 1
+# IP-CIDR: 8
+
+HOST-SUFFIX,ads-twitter.com,Twitter
+HOST-SUFFIX,cms-twdigitalassets.com,Twitter
+HOST-SUFFIX,grok.com,Twitter
+HOST-SUFFIX,periscope.tv,Twitter
+HOST-SUFFIX,pscp.tv,Twitter
+HOST-SUFFIX,t.co,Twitter
+HOST-SUFFIX,tellapart.com,Twitter
+HOST-SUFFIX,tweetdeck.com,Twitter
+HOST-SUFFIX,twimg.co,Twitter
+HOST-SUFFIX,twimg.com,Twitter
+HOST-SUFFIX,twimg.org,Twitter
+HOST-SUFFIX,twitpic.com,Twitter
+HOST-SUFFIX,twitter.biz,Twitter
+HOST-SUFFIX,twitter.com,Twitter
+HOST-SUFFIX,twitter.jp,Twitter
+HOST-SUFFIX,twitter.map.fastly.net,Twitter
+HOST-SUFFIX,twittercommunity.com,Twitter
+HOST-SUFFIX,twitterflightschool.com,Twitter
+HOST-SUFFIX,twitterinc.com,Twitter
+HOST-SUFFIX,twitteroauth.com,Twitter
+HOST-SUFFIX,twitterstat.us,Twitter
+HOST-SUFFIX,twtrdns.net,Twitter
+HOST-SUFFIX,twttr.com,Twitter
+HOST-SUFFIX,twttr.net,Twitter
+HOST-SUFFIX,twvid.com,Twitter
+HOST-SUFFIX,vine.co,Twitter
+HOST-SUFFIX,x.com,Twitter
+HOST-KEYWORD,twitter,Twitter
+IP-CIDR,104.244.42.0/21,Twitter
+IP-CIDR,192.133.76.0/22,Twitter
+IP-CIDR,199.16.156.0/22,Twitter
+IP-CIDR,199.59.148.0/22,Twitter
+IP-CIDR,199.96.56.0/21,Twitter
+IP-CIDR,202.160.128.0/22,Twitter
+IP-CIDR,209.237.192.0/19,Twitter
+IP-CIDR,69.195.160.0/19,Twitter
