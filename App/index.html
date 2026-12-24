@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应用商店</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+   <link rel="icon" href="favicon.ico">
+  <meta name="theme-color" content="#0d1117" />
+  <style>
+    /* 设计令牌：颜色只分三档文字灰 + 唯一强调蓝，间距按 8 的倍数 */
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --line: #21262d;
+      --line-strong: #30363d;
+      --text: #e6edf3;
+      --text-2: #8b949e;
+      --text-3: #6e7681;
+      --accent: #58a6ff;
+      --accent-solid: #1f6feb;
+      --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* 全页唯一内容列：所有区块共用同一左边缘与宽度 */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero：与内容列左对齐 */
+    .hero {
+      padding: 120px 0 64px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      margin-top: 16px;
+      font-size: 1.05rem;
+      color: var(--text-2);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--line);
+    }
+
+    /* 分区 */
+    .section {
+      padding-top: 56px;
+    }
+
+    .section:last-of-type {
+      padding-bottom: 96px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--text-3);
+    }
+
+    /* 卡片列表：卡片间距明显大于卡片内部间距 */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: #484f58;
+    }
+
+    /* 头部：图标 + 名称 + 元信息，彼此紧邻 */
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .card-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    /* 元信息：版本 · 平台 · 技术，一行灰字 */
+    .card-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-2);
+    }
+
+    .card-meta > * + *::before {
+      content: '·';
+      margin: 0 8px;
+      color: var(--text-3);
+    }
+
+    .card-meta .version {
+      font-family: var(--mono);
+    }
+
+    .card-desc {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-2);
+    }
+
+    /* 功能列表：最弱一级，纯文字 */
+    .features {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--text-3);
+    }
+
+    /* 分隔符挂在前一项末尾，换行时不会出现在行首 */
+    .features li:not(:last-child)::after {
+      content: '/';
+      margin: 0 10px;
+      color: var(--line-strong);
+    }
+
+    /* 操作按钮 */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent-solid);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #388bfd;
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-2);
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .icon-download {
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-github {
+      fill: currentColor;
+    }
+
+    /* 私有项目：更紧凑、更低调，无操作按钮 */
+    .project-card.is-private {
+      background: transparent;
+      border-style: dashed;
+      padding: 24px 28px;
+    }
+
+    .project-card.is-private .card-icon {
+      filter: saturate(0.6);
+      opacity: 0.85;
+    }
+
+    .project-card.is-private .card-desc {
+      margin-top: 16px;
+    }
+
+    .private-tag {
+      color: var(--text-3);
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 80px 0 48px;
+      }
+
+      .project-card,
+      .project-card.is-private {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 共用 SVG 图标 -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.167 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+    </symbol>
+  </svg>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <header class="hero">
+      <h1>代理工具<span>下载</span>.</h1>
+      <p>山高愿有客行路，水深幸遇渡船人</p>
+    </header>
+
+    <hr class="divider" />
+
+    <!-- 公开项目 -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Projects</h2>
+      </div>
+
+      <div class="card-list">
+
+        <article class="project-card">
+          <div class="card-head">
+            <div class="card-icon" style="background: linear-gradient(135deg, #0f766e, #14b8a6);">iOS</div>
+            <div>
+              <div class="card-name">shadowrocket</div>
+              <div class="card-meta">
+                <span class="version">iOS</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-desc">
+            适用于 iPhone、iPad 与 Apple Silicon Mac 的规则代理工具，可按域名、IP 与 GeoIP 分流，并记录 HTTP、HTTPS 和 DNS 请求。
+          </p>
+
+          <ul class="features">
+            <li>客户端</li>
+            <li>规则代理</li>
+            <li>$2.99</li>
+          </ul>
+
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/shadowrocket/id932747118" target="_blank">
+              <svg class="icon icon-download"><use href="#i-download"/></svg>
+              下载最新版本
+            </a>
+            <a class="btn btn-secondary" href="https://Road8023.github.io/Road/First/appleid" target="_blank">
+              Apple ID →
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-head">
+            <div class="card-icon" style="background: linear-gradient(135deg, #0f766e, #14b8a6);">APK</div>
+            <div>
+              <div class="card-name">v2rayNG</div>
+              <div class="card-meta">
+                <span class="version">Android</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-desc">
+           面向 Android 的 V2Ray 图形客户端，可导入节点配置，并使用 GeoIP 与 GeoSite 数据参与路由。
+          </p>
+
+          <ul class="features">
+            <li>客户端</li>
+            <li>规则代理</li>
+            <li>免费</li>
+          </ul>
+
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://v2rayclient.org/download/v2rayng/v2rayNG_1.9.39_universal.apk" target="_blank">
+              <svg class="icon icon-download"><use href="#i-download"/></svg>
+              下载最新版本
+            </a>
+            <a class="btn btn-secondary" href="https://github.com//2dust/v2rayNG/releases/download/1.9.39/v2rayNG_1.9.39_universal.apk" target="_blank">
+              <svg class="icon icon-github"><use href="#i-github"/></svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-head">
+            <div class="card-icon" style="background: linear-gradient(135deg, #1f6feb, #388bfd);">Win</div>
+            <div>
+              <div class="card-name">v2rayN</div>
+              <div class="card-meta">
+                <span class="version">Windows</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-desc">
+            面向 Windows、Linux 与 macOS 的多核心代理客户端，可管理订阅、节点和路由配置。
+          </p>
+
+          <ul class="features">
+            <li>客户端</li>
+            <li>规则代理</li>
+            <li>免费</li>
+          </ul>
+
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://v2rayclient.org/download/v2rayn/v2rayN-windows-64-desktop.zip" target="_blank">
+              <svg class="icon icon-download"><use href="#i-download"/></svg>
+              下载最新版本
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/2dust/v2rayN/releases/download/7.10.5/v2rayN-windows-64-desktop.zip" target="_blank">
+              <svg class="icon icon-github"><use href="#i-github"/></svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>
